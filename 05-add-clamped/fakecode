@@ -1,0 +1,12 @@
+func:
+    cnt = 0
+    for i = 0 < n:
+        sum = dst[i] + src[i]
+        if sum > 32767:
+            sum = 32767
+            cnt++
+        else if sum < -32768:
+            sum = -32768
+            cnt++
+        dst[i] = sum
+    ret cnt
