@@ -5,6 +5,32 @@
 #include <stdio.h>
 
 int main(void) {
-    // TODO: implement the task from README.md.
-    return 1;
+    sigset_t msk;
+    sigemptyset(&msk);
+    sigaddset(&msk, SIGUSR1);
+    sigaddset(&msk, SIGTERM);
+    sigprocmask(SIG_BLOCK, &msk, NULL);
+    int fd = signalfd(-1, &msk, 0);
+    if (fd == -1) {
+        return 1;
+    }
+    printf("%d\n", getpid());
+    fflush(stdout);
+    struct signalfd_siginfo info;
+    int cnt = 0;
+    while (1) {
+        if (read(fd, &info, sizeof(info)) != sizeof(info)) {
+            close(fd);
+            return 1;
+        }
+        if (info.ssi_signo == SIGUSR1) {
+            cnt++;
+            printf("%d\n", cnt);
+            fflush(stdout);
+        } else if (info.ssi_signo == SIGTERM) {
+            break;
+        }
+    }
+    close(fd);
+    return 0;
 }
