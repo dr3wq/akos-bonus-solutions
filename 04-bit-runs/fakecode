@@ -1,0 +1,9 @@
+cnt = 0;
+prev = 0;
+while x != 0:
+    curr = x & 1
+    if curr == 1 && prev == 0
+        cnt++
+    prev = curr
+    x >>= 1
+return cnt
